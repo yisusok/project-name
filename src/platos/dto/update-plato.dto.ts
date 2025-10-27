@@ -1,6 +1,6 @@
 export class UpdatePlatoDto {
-  nombre?: string;
-  ingredientes?: string;
-  precio?: number;
-  categoria?: string;
+  nombre: string;
+  ingredientes: string;
+  precio: number;
+  categoria_id: number;
 }

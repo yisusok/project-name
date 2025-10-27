@@ -9,17 +9,30 @@ export class PlatosService {
     @Inject('SUPABASE_CLIENT') private supabase: SupabaseClient,
   ) {}
 
-  async create(plato: CreatePlatoDto) {
-    const { data, error } = await this.supabase.from('plato').insert([plato]);
-    if (error) throw new Error(error.message);
-    return data;
-  }
+async create(plato: CreatePlatoDto) {
+  const { data, error } = await this.supabase
+    .from('plato')
+    .insert([{
+      nombre: plato.nombre,
+      ingredientes: plato.ingredientes,
+      precio: plato.precio,
+      categoria_id: plato.categoria_id // <-- nuevo campo
+    }]);
 
-  async findAll() {
-    const { data, error } = await this.supabase.from('plato').select('*');
-    if (error) throw new Error(error.message);
-    return data;
-  }
+  if (error) throw new Error(error.message);
+  return data;
+}
+
+
+async findAll() {
+  const { data, error } = await this.supabase
+    .from('plato')
+    .select('id, nombre, ingredientes, precio, categoria_id, categoria(nombre)');
+
+  if (error) throw new Error(error.message);
+  return data;
+}
+
 
   async findOne(id: number) {
     const { data, error } = await this.supabase
