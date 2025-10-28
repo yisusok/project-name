@@ -17,6 +17,12 @@ export class PlatosController {
     return this.platosService.findAll();
   }
 
+  // Rutas con parámetros dinámicos van AL FINAL
+  @Get('categoria/:categoria_id')
+  findCategoria(@Param('categoria_id') categoria_id: string) {
+    return this.platosService.findCategoria(categoria_id);
+  }
+
   @Get(':id')
   findOne(@Param('id') id: string) {
     return this.platosService.findOne(+id);
